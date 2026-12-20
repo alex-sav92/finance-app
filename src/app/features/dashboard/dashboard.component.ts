@@ -56,6 +56,7 @@ export class DashboardComponent implements OnInit {
   top3ElectiveTransactions: any[] = [];
   totalEatingOut: number = 0;
   totalGroceries: number = 0;
+  totalMoft: number = 0;
   totalFood: number = 0;
 
   constructor(
@@ -130,6 +131,7 @@ export class DashboardComponent implements OnInit {
           this.totalFood += amount;
           this.totalGroceries += t.note.toLowerCase().includes('groceries') ? amount : 0;
           this.totalEatingOut += t.note.toLowerCase().includes('oras') ? amount : 0;
+          this.totalMoft += t.note.toLowerCase().includes('moft') ? amount : 0;
         }
       }
     }
@@ -355,6 +357,7 @@ async generateMonthReport(year: number, month: number) {
   this.totalFood = 0;
   this.totalGroceries = 0;
   this.totalEatingOut = 0;
+  this.totalMoft = 0;
 
   // Days with no spending
   const datesWithTransactions = new Set(
@@ -424,6 +427,10 @@ async generateMonthReport(year: number, month: number) {
 
       if (note.includes('oras')) {
         this.totalEatingOut += amount;
+      }
+
+      if (note.includes('moft')){
+        this.totalMoft += amount;
       }
     }
   }
